@@ -197,4 +197,4 @@ This is a small amount of work sitting on two projects that did the hard parts:
 
 ## License
 
-MIT — see [LICENSE](LICENSE), which carries both upstream copyright notices.
+MIT — see [LICENSE](LICENSE). Both upstream copyright notices are reproduced in [NOTICE](NOTICE).

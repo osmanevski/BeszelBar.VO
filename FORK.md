@@ -17,7 +17,7 @@ author, not to a fork:
 - `scripts/sign-and-notarize.sh` signs with their Developer ID.
 
 None of them could work here, and leaving scripts around that cannot work invites
-someone to run them. Credit is given in the README and the LICENSE instead.
+someone to run them. Credit is given in the README and the NOTICE file instead.
 
 ## Why
 
