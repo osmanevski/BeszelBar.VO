@@ -116,6 +116,11 @@ final class AppState {
                 selectedInstanceSystems = systems.sorted { $0.name < $1.name }
                 dataSource = .hub
                 sshFailures = [:]
+                // The hub answered, so the list is ready. The balloon pass below
+                // waits on every SSH target, and one dead machine holds it for the
+                // full connect timeout — long enough to cover most of a refresh
+                // cycle. Loading must not mean "waiting for the slowest machine".
+                isLoading = false
 
                 // The hub has no separate balloon field. A direct agent snapshot
                 // supplies only that missing piece; the hub remains the source of
@@ -207,7 +212,9 @@ final class AppState {
         alertTask = Task {
             do {
                 let service = getOrCreateService(for: instance)
-                let alerts = try await service.fetchAlerts(filter: "enabled = true")
+                // Beszel's alerts collection has no `enabled` field; filtering on it
+                // made the hub answer 400 and left the alert list permanently empty.
+                let alerts = try await service.fetchAlerts(filter: "triggered = true")
                 guard !Task.isCancelled else { return }
                 activeAlerts = alerts.filter { $0.triggered == true }
             } catch is CancellationError {

@@ -48,7 +48,10 @@ enum MenuBuilder {
 
         if appState.instances.isEmpty && appState.sshTargets.isEmpty {
             menu.addItem(createInfoItem("Merkez Yapılandırılmamış", subtext: "Bir merkez veya SSH hedefi eklemek için Ayarlar’ı açın"))
-        } else if appState.isLoading {
+        } else if appState.isLoading && appState.selectedInstanceSystems.isEmpty {
+            // Only before the first answer. A refresh in flight must not hide the
+            // readings already on hand — the menu is built once per opening, so a
+            // placeholder shown here stays until it is closed.
             let item = NSMenuItem(title: "Yükleniyor…", action: nil, keyEquivalent: "")
             item.isEnabled = false
             menu.addItem(item)
