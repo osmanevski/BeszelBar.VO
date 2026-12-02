@@ -5,6 +5,9 @@ your hub does not.
 
 <img src="screenshot.png" width="420" alt="BeszelBar in the macOS menu bar">
 
+> The app's interface is in Turkish. Menu and settings labels are quoted below as
+> they appear, with the English meaning in parentheses.
+
 ## Why
 
 A monitoring hub is a single point of failure for the one job you cannot afford
@@ -23,13 +26,13 @@ reads each machine **directly over SSH**, with no hub anywhere in the path.
 - Hub answers → the hub stays primary; configured SSH targets are also sampled
   for hypervisor balloon memory, which the hub does not expose separately.
 - Hub fails → SSH targets are polled, live figures appear, and the menu says
-  **⚠︎ Hub unreachable — SSH** with the underlying error.
+  **⚠︎ Merkeze ulaşılamıyor — SSH** (hub unreachable) with the underlying error.
 - Hub recovers → back to normal on the next refresh, no intervention.
 - No hub at all → SSH works on its own, if that is all you want.
 
-You can also take the second path deliberately: **SSH Direct Mode**, in the menu
-under *Refresh Now*, stops the hub being contacted at all until you switch it
-back. The menu names whichever source is live, so the two are never confused —
+You can also take the second path deliberately: **Doğrudan SSH Modu** (SSH Direct
+Mode), in the menu under *Şimdi Yenile* (Refresh Now), stops the hub being
+contacted at all until you switch it back. The menu names whichever source is live, so the two are never confused —
 one is something breaking, the other is a mode you chose.
 
 A machine that is genuinely down shows as **down** rather than vanishing from the
@@ -113,9 +116,9 @@ Without `--install` the bundle stays in `.dist/` and you can run it from there.
 It lives in a dot directory so Spotlight doesn't index it — otherwise searching
 for the app turns up two copies, the installed one and the build output.
 
-**4. Add your machines** under Settings → SSH. Each target has a *Test
-Connection* button — SSH configuration is fiddly enough that guessing is not good
-enough.
+**4. Add your machines** under Ayarlar → SSH (Settings → SSH). Each target has a
+*Bağlantıyı Sına* (Test Connection) button — SSH configuration is fiddly enough
+that guessing is not good enough.
 
 The app subtracts VMware balloon memory from the headline RAM percentage. The
 normal menu row therefore reflects workload usage and does not enter an alert
