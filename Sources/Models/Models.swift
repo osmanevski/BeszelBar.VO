@@ -220,17 +220,43 @@ struct AlertRecord: Identifiable, Codable {
     let created: String?
     let updated: String?
 
-    var displayMetric: String {
-        switch metric?.lowercased() {
-        case "memory", "mem": return "RAM"
-        case "disk": return "Disk"
-        case "temperature", "temp": return "Sıcaklık"
-        case "network": return "Ağ"
-        case "bandwidth": return "Bant genişliği"
-        case "cpu": return "CPU"
-        case .none: return "bilinmiyor"
-        default: return metric ?? "bilinmiyor"
+    /// Beszel's alerts collection has no `metric` field; the alert's `name`
+    /// ("Memory", "CPU", "Disk", …) is the metric. `metric` is kept only for
+    /// older or foreign hubs that might send it.
+    var metricKey: String {
+        (metric ?? name).lowercased()
+    }
+
+    /// The live reading this alert is judged against, from the system row the
+    /// menu already shows. Nil for metrics the menu does not carry.
+    func currentValue(on system: SystemRecord?) -> Double? {
+        guard let system else { return nil }
+        switch metricKey {
+        case "cpu": return system.cpuPercentage
+        case "memory", "mem": return system.memoryPercentage
+        case "disk": return system.diskPercentage
+        case "temperature", "temp": return system.temperature
+        default: return nil
         }
+    }
+
+    /// "%90 · eşik %85" when the live value is known, "eşik %85" otherwise.
+    /// Not "%90 > %85": Beszel triggers on a minutes-long average, so the live
+    /// reading can already be under the threshold and a ">" would read false.
+    /// A Status alert has no threshold; it means the machine stopped answering.
+    func displayComparison(on system: SystemRecord?) -> String {
+        if metricKey == "status" {
+            return system?.displayStatus ?? "Erişilemiyor"
+        }
+        let unit: (Double) -> String
+        switch metricKey {
+        case "cpu", "memory", "mem", "disk": unit = { String(format: "%%%.0f", $0) }
+        case "temperature", "temp": unit = { String(format: "%.0f°C", $0) }
+        default: unit = { String(format: "%.0f", $0) }
+        }
+        let limit = "eşik " + (effectiveThreshold.map(unit) ?? "-")
+        guard let now = currentValue(on: system) else { return limit }
+        return "\(unit(now)) · \(limit)"
     }
 
     var displayName: String {

@@ -3,6 +3,7 @@ import SwiftUI
 struct AlertMenuRowView: View {
     let alert: AlertRecord
     let systemName: String
+    let system: SystemRecord?
     @State private var isHovered = false
 
     var body: some View {
@@ -25,7 +26,7 @@ struct AlertMenuRowView: View {
                         .font(.system(size: 8))
                         .foregroundColor(.secondary)
 
-                    Text("\(alert.displayMetric) > \(alert.displayThreshold)")
+                    Text(alert.displayComparison(on: system))
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
                 }
@@ -46,8 +47,7 @@ struct AlertMenuRowView: View {
     }
 
     private var alertIcon: String {
-        guard let metric = alert.metric?.lowercased() else { return "exclamationmark.triangle" }
-        switch metric {
+        switch alert.metricKey {
         case "cpu": return "cpu"
         case "memory", "mem": return "memorychip"
         case "disk": return "internaldrive"

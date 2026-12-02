@@ -211,10 +211,11 @@ enum MenuBuilder {
         let submenu = NSMenu()
 
         for alert in alerts.prefix(10) {
-            let systemName = systems.first(where: { $0.id == alert.system })?.name ?? alert.system ?? "Bilinmiyor"
+            let system = systems.first(where: { $0.id == alert.system })
+            let systemName = system?.name ?? alert.system ?? "Bilinmiyor"
             let alertItem = NSMenuItem()
 
-            let view = NSHostingView(rootView: AlertMenuRowView(alert: alert, systemName: systemName))
+            let view = NSHostingView(rootView: AlertMenuRowView(alert: alert, systemName: systemName, system: system))
             view.frame = NSRect(x: 0, y: 0, width: menuWidth - 20, height: 44)
             alertItem.view = view
 
